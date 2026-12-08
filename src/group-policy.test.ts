@@ -4,10 +4,10 @@ import { decideGroupMessage, isInviteAllowed, isKnownRoom, resolveGroupPolicy } 
 /**
  * Room messages are prompts, so the room checks fail closed (2026-11-17).
  *
- * Helper (wide fleet access) sat in team@conference with Bot, who reads untrusted
- * email. Helper had no groupPolicy, which meant "open": a mention from Bot was an
- * Helper turn. An allowlist alone did not close it either, because a sender whose real
- * JID was not tracked was let through, and any JID could invite an account into a room.
+ * A privileged bot sharing a room with a bot that reads untrusted input took a turn on
+ * every mention from it when groupPolicy was unset, which meant "open". An allowlist
+ * alone did not close it either, because a sender whose real JID was not tracked was
+ * let through, and any JID could invite an account into a room.
  */
 const ROOM = "team@conference.example.org";
 const OWNER = "alice@example.org";

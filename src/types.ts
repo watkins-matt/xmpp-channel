@@ -53,6 +53,8 @@ export interface XmppOmemoConfig {
   enabled?: boolean;
   /** Device label for this bot instance */
   deviceLabel?: string;
+  /** Bare JIDs that get no post-connect session-resync message (typically other bots) */
+  bootstrapExclude?: string[];
 }
 
 /**

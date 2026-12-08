@@ -8,8 +8,8 @@ import { xmppPlugin } from "./channel";
  *
  * OpenClaw 9.x files the delivery-mirror copy of a sent message under a session
  * keyed by the target's kind. With no inferTargetChatType hook, a bare JID fell
- * through to "group", so Bot's morning briefing to alice@example.org was
- * filed under agent:main:xmpp:group:alice@..., a session Alice's DMs never read.
+ * through to "group", so a scheduled message to alice@example.org was filed
+ * under agent:main:xmpp:group:alice@..., a session her DMs never read.
  */
 describe("inferXmppTargetChatType", () => {
   it.each([

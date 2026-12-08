@@ -107,7 +107,7 @@ the plugin through that real SDK, so run them where it exists:
 
 ```bash
 # Copy the working tree to a gateway host, link its OpenClaw, run tests + build
-npm run test:host -- gateway.example.org
+npm run test:host -- root@gateway.example.org
 
 # Or, on a machine with OpenClaw installed at /usr/lib/node_modules/openclaw:
 ln -sfn /usr/lib/node_modules/openclaw node_modules/openclaw && npm test -- --run

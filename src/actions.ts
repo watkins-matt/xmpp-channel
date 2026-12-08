@@ -432,8 +432,8 @@ export async function handleXmppAction(params: {
   const xmppConfig = cfg.channels?.xmpp as Record<string, unknown> | undefined;
   // Walk both top-level (single-account) and per-account (multi-account)
   // shapes so the gate behaves consistently with describeXmppMessageTool —
-  // otherwise multi-account configs (e.g. Bot's bot/second/fourth/third
-  // under channels.xmpp.accounts.<id>.actions) silently report "reactions
+  // otherwise multi-account configs (several accounts under
+  // channels.xmpp.accounts.<id>.actions) silently report "reactions
   // are disabled" even when reactions: true is set per-account.
   const reactionBlocks = collectXmppActionBlocks(xmppConfig);
   if (!anyGateEnabled(reactionBlocks, "reactions")) {
@@ -480,7 +480,7 @@ export async function handleXmppAction(params: {
     // <reactions> in a XEP-0420 SCE envelope and encrypting that — but
     // SCE is an OMEMO 2 thing; OMEMO 1 decryption just dumps the
     // envelope XML as the visible message body, which is even worse
-    // (Alice saw the envelope as a bubble in his chat).
+    // (the user saw the envelope as a bubble in the chat).
     //
     // Behavior of actual reaction-aware clients (Conversations, Dino,
     // recent Gajim) on OMEMO 1 chats: they send reactions PLAINTEXT.

@@ -56,11 +56,10 @@ export function isXmppMucJid(jid: string, mucDomains?: string[]): boolean {
  *
  * Without this hook, OpenClaw 9.x classifies every bare JID as a GROUP
  * (detectTargetKind's fallback), so a message-tool send to
- * `alice@example.org` -- the heartbeat's morning briefing -- had its
- * delivery-mirror copy filed under `agent:<id>:xmpp:group:alice@...`, a session
- * no inbound DM ever reads. Bot then had no record of what he had posted
- * when Alice replied (2026-10-01; 202 briefings in that dead session since
- * April). Explicit kind prefixes win; otherwise a MUC-domain JID is a room and
+ * `alice@example.org` -- a scheduled briefing, say -- had its delivery-mirror
+ * copy filed under `agent:<id>:xmpp:group:alice@...`, a session no inbound DM
+ * ever reads, so the agent had no record of what it had posted when the user
+ * replied. Explicit kind prefixes win; otherwise a MUC-domain JID is a room and
  * every other JID is a person. Returns undefined for non-JIDs so OpenClaw's
  * own fallbacks still apply.
  */

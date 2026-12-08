@@ -268,9 +268,9 @@ export async function startXmppConnection(ctx: GatewayStartContext): Promise<voi
           // until their client times out and re-fetches our bundle —
           // anywhere from seconds to many minutes. The bootstrap closes
           // that window to ~1 second. See src/bootstrap.ts for rationale,
-          // rate-limiting, and agent-loop protection.
+          // rate-limiting, and bot-loop protection (omemo.bootstrapExclude).
           try {
-            await bootstrapKnownContacts(accountId, peers, log);
+            await bootstrapKnownContacts(accountId, peers, log, config.omemo?.bootstrapExclude);
           } catch (err) {
             log?.warn?.(`[${accountId}] OMEMO post-connect bootstrap failed (non-fatal): ${err instanceof Error ? err.message : String(err)}`);
           }

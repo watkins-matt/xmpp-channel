@@ -15,7 +15,7 @@
  *    pass fails it substitutes a canned string. On the Codex agent runtime the
  *    pass always fails ("Codex settled-turn finalization context is unavailable"),
  *    so every cron that correctly ended in `NO_REPLY` delivered the canned text
- *    instead of staying silent. Observed nightly on the gateway host from 2026-09-02.
+ *    instead of staying silent.
  *
  * Both are dropped here rather than in the agent prompt, because a prompt cannot
  * stop text the host generates on the agent's behalf.

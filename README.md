@@ -87,6 +87,7 @@ XMPP/Jabber channel plugin for OpenClaw, supporting Prosody, ejabberd, and other
 | `groupSettings.<roomJid>.tools` | object | - | Tool policy for this room (allow/deny lists) |
 | `omemo.enabled` | boolean | `false` | Enable OMEMO encryption (XEP-0384) |
 | `omemo.deviceLabel` | string | - | Display label for this device in OMEMO device list |
+| `omemo.bootstrapExclude` | string[] | `[]` | Bare JIDs in `allowFrom` that get no post-connect OMEMO session-resync message (typically other bots, so bots restarting together don't keep re-syncing each other) |
 
 ### Multi-Account Configuration
 

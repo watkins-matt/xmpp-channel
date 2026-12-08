@@ -67,6 +67,13 @@ export const XmppOmemoConfigSchema = z.object({
   enabled: z.boolean().optional().default(false).describe("Enable OMEMO encryption (XEP-0384)"),
   /** Device label for this bot instance */
   deviceLabel: z.string().optional().describe("Display label for this device in OMEMO device list"),
+  /** Contacts that get no post-connect session-resync message */
+  bootstrapExclude: z
+    .array(z.string())
+    .optional()
+    .describe(
+      "Bare JIDs in allowFrom that get no post-connect OMEMO session-resync message, typically other bots, so bots that restart together don't keep re-syncing each other",
+    ),
 });
 
 /**

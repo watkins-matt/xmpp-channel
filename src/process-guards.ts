@@ -21,7 +21,7 @@
  * the same class of issue, but it installs LAZILY when OMEMO first
  * loads — too late for the connection-setup window. If the very first
  * XMPP connect fails before OMEMO init (which is exactly what happened
- * to Bot on 2026-05-31 19:46:00), the curve25519 guard isn't yet in
+ * on a gateway restart), the curve25519 guard isn't yet in
  * place and the process dies. Pre-installing here at channel-module-
  * load time covers that window.
  *

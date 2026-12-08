@@ -9,11 +9,10 @@
 # reproduces that in a scratch copy on the host, so local changes are tested
 # against the SDK they will actually run inside.
 #
-# Usage: scripts/test-on-host.sh [host]    (default: gateway.example.org)
+# Usage: scripts/test-on-host.sh <ssh-destination>    (e.g. root@gateway.example.org)
 set -euo pipefail
 
-host="${1:-gateway.example.org}"
-target="${host}"
+target="${1:?usage: scripts/test-on-host.sh <ssh-destination>}"
 dest="/tmp/xmpp-channel-test"
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 

@@ -4,7 +4,7 @@
  * Sends a small OMEMO-encrypted no-op message to each known human contact
  * immediately after the XMPP connection comes online and OMEMO has
  * initialized. The goal is to recover from the session-state asymmetry that
- * happens whenever our side restarts: the peer's client (e.g. Alice's
+ * happens whenever our side restarts: the peer's client (e.g. the owner's
  * Conversations) holds a more-recent double-ratchet state than what got
  * persisted to `xmpp-omemo.json` before we went down. Without an active
  * recovery signal the asymmetry only clears when the peer's client times
@@ -22,9 +22,9 @@
  * leak into the user's message history.
  *
  * Rate-limited per account (one bootstrap per BOOTSTRAP_MIN_INTERVAL_MS) so
- * a flapping XMPP connection can't trigger a storm. Agent JIDs are
- * filtered out so coordinated restart cascades (where Bot + Helper
- * restart together) don't ratchet-storm each other.
+ * a flapping XMPP connection can't trigger a storm. JIDs listed in
+ * `omemo.bootstrapExclude` (typically other bots) are skipped, so bots that
+ * restart together don't ratchet-storm each other.
  */
 import { xml } from "@xmpp/client";
 import { bareJid } from "./config-schema.js";
@@ -41,32 +41,6 @@ import type { Logger } from "./types.js";
 const BOOTSTRAP_MIN_INTERVAL_MS = 60_000;
 
 const lastBootstrapAt = new Map<string, number>();
-
-/**
- * Local-parts of the openclaw agent fleet. Used to skip bootstrap to other
- * bots so two simultaneously-restarting agents don't ratchet-storm each
- * other. Conservative explicit list rather than "anything @example.org"
- * because Alice herself is alice@example.org and obviously SHOULD get
- * bootstrap.
- */
-const AGENT_LOCAL_PARTS = new Set([
-  "helper",
-  "bot",
-  "fifth",
-  "sixth",
-  "second",
-  "fourth",
-  "third",
-  "seventh",
-  "eighth",
-  "echo",
-]);
-
-function isAgentJid(jid: string): boolean {
-  const bare = bareJid(jid);
-  const local = bare.split("@")[0]?.toLowerCase() ?? "";
-  return AGENT_LOCAL_PARTS.has(local);
-}
 
 /**
  * Encrypt an empty plaintext to `contactJid` using the current OMEMO
@@ -142,8 +116,8 @@ async function sendOmemoBootstrap(
 }
 
 /**
- * Fire OMEMO bootstrap to every non-agent JID in `allowFrom`, with
- * per-account rate limiting and per-target error isolation.
+ * Fire OMEMO bootstrap to every JID in `allowFrom` that is not in `exclude`,
+ * with per-account rate limiting and per-target error isolation.
  *
  * Call this from the XMPP `online` handler AFTER OMEMO has initialized and
  * device-list prefetch has populated the cache, otherwise the encryption
@@ -154,6 +128,7 @@ export async function bootstrapKnownContacts(
   accountId: string,
   allowFrom: readonly string[] | undefined,
   log?: Logger,
+  exclude: readonly string[] = [],
 ): Promise<void> {
   if (!allowFrom || allowFrom.length === 0) return;
 
@@ -169,9 +144,10 @@ export async function bootstrapKnownContacts(
   }
   lastBootstrapAt.set(accountId, now);
 
-  const targets = allowFrom.filter((jid) => !isAgentJid(jid));
+  const excluded = new Set(exclude.map((jid) => bareJid(jid).toLowerCase()));
+  const targets = allowFrom.filter((jid) => !excluded.has(bareJid(jid).toLowerCase()));
   if (targets.length === 0) {
-    log?.debug?.(`[${accountId}] OMEMO bootstrap skipped: no non-agent JIDs in allowFrom`);
+    log?.debug?.(`[${accountId}] OMEMO bootstrap skipped: every allowFrom JID is in omemo.bootstrapExclude`);
     return;
   }
 

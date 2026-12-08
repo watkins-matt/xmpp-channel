@@ -183,7 +183,7 @@ export async function handleInboundMessage(
   // server). We previously cycled rawStanzaId (sender `id` attr) and then
   // stanzaId (recipient-server XEP-0359 id); 2026-05-31 confirmed neither
   // renders in Conversations — the reaction silently targets nothing and
-  // Bot ends up narrating "Added 👍" as a plain message instead. origin-id
+  // the agent ends up narrating "Added 👍" as a plain message instead. origin-id
   // is the value XEP-0444 actually specifies for 1:1. Falls back to the `id`
   // attribute (== rawStanzaId), then the recipient stanza-id, only when the
   // sender didn't attach an origin-id.
@@ -228,7 +228,7 @@ export async function handleInboundMessage(
   // (action=react) or a silent/NO_REPLY turn never invokes the deliver callback,
   // so deliverReply — which clears "composing" with an "active" on completion —
   // never runs, and the typing indicator hangs ("Bot is typing" long after
-  // he's done) until the client times out. We clear it explicitly below.
+  // it's done) until the client times out. We clear it explicitly below.
   let delivered = false;
 
   log?.info?.(`[XMPP] Dispatching reply for session ${route.sessionKey}`);

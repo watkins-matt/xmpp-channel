@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The OMEMO post-connect resync skips JIDs from configuration** (`omemo.bootstrapExclude`)
+  instead of a built-in list of bot names. The default is empty: every `allowFrom` JID gets
+  the resync. List other bots there if several restart together.
+
 ### Security
 - **Room messages fail closed** (`src/group-policy.ts`). `groupPolicy` now defaults to
   `allowlist`. Under it a sender must have a known real JID listed in `groupAllowFrom`

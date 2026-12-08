@@ -92,8 +92,8 @@ export function resolveXmppAccount(params: {
     // The default account's settings normally live at the channels.xmpp root,
     // but OpenClaw's config normalization can relocate them under
     // accounts[DEFAULT_ACCOUNT_ID] (leaving root.jid unset) — e.g. on a
-    // multi-account host where the primary account (bot@) sits in
-    // accounts.default beside named accounts (second@/third@). Resolving to
+    // multi-account host where the primary account sits in accounts.default
+    // beside named accounts. Resolving to
     // bare root then yields no jid, so the gateway treats the default account
     // as unconfigured and silently never starts it (no "Starting XMPP
     // connection" log — the account just disappears while named ones connect).

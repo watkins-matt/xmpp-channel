@@ -25,7 +25,7 @@ describe("host SDK contract", () => {
   });
 
   it("resolves the default account when it lives under accounts.default", () => {
-    // bot@ never started when its settings sat under
+    // The default account never started when its settings sat under
     // accounts.default beside named accounts. Account ids now normalize through
     // the host's normalizeAccountId.
     const cfg = {
@@ -33,15 +33,15 @@ describe("host SDK contract", () => {
         xmpp: {
           accounts: {
             default: { jid: "bot@example.com", password: "p" },
-            second: { jid: "second@example.com", password: "l" },
+            helper: { jid: "helper@example.com", password: "h" },
           },
         },
       },
     };
     expect(resolveXmppAccount({ cfg, accountId: undefined }).config.jid).toBe("bot@example.com");
     expect(resolveXmppAccount({ cfg, accountId: "default" }).accountId).toBe("default");
-    const second = resolveXmppAccount({ cfg, accountId: " Second " });
-    expect(second.accountId).toBe("second");
-    expect(second.config.jid).toBe("second@example.com");
+    const helper = resolveXmppAccount({ cfg, accountId: " Helper " });
+    expect(helper.accountId).toBe("helper");
+    expect(helper.config.jid).toBe("helper@example.com");
   });
 });

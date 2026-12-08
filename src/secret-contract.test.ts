@@ -8,7 +8,7 @@ import { XmppConfigSchema } from "./config-schema";
 import { hasXmppPassword, resolvedXmppPassword } from "./secret";
 
 /**
- * SecretRef support (see the gateway's secrets documentation). Runs
+ * SecretRef support. Runs
  * against the host SDK like sdk-contract.test.ts (`npm run test:host`).
  */
 const ref = (id: string) => ({ source: "file", provider: "secrets", id });
@@ -45,7 +45,7 @@ describe("XMPP secret contract", () => {
           enabled: true,
           accounts: {
             default: { jid: "bot@example.test", password: ref("/xmpp/default/password") },
-            second: { jid: "second@example.test", password: ref("/xmpp/second/password") },
+            helper: { jid: "helper@example.test", password: ref("/xmpp/helper/password") },
           },
         },
       },
@@ -54,17 +54,17 @@ describe("XMPP secret contract", () => {
     const paths = ctx.assignments.map((a) => a.path).sort();
     expect(paths).toEqual([
       "channels.xmpp.accounts.default.password",
-      "channels.xmpp.accounts.second.password",
+      "channels.xmpp.accounts.helper.password",
     ]);
     for (const a of ctx.assignments) a.apply(`resolved:${a.path}`);
     const accounts = config.channels.xmpp.accounts;
     expect(accounts.default.password).toBe("resolved:channels.xmpp.accounts.default.password");
-    expect(accounts.second.password).toBe("resolved:channels.xmpp.accounts.second.password");
+    expect(accounts.helper.password).toBe("resolved:channels.xmpp.accounts.helper.password");
   });
 
   it("collects the root password in the single-account layout", () => {
     const config = {
-      channels: { xmpp: { enabled: true, jid: "helper@example.test", password: ref("/xmpp/default/password") } },
+      channels: { xmpp: { enabled: true, jid: "bot@example.test", password: ref("/xmpp/default/password") } },
     };
     const ctx = collect(config);
     expect(ctx.assignments.map((a) => a.path)).toEqual(["channels.xmpp.password"]);
@@ -74,7 +74,7 @@ describe("XMPP secret contract", () => {
 
   it("leaves plaintext passwords alone (nothing to resolve)", () => {
     const ctx = collect({
-      channels: { xmpp: { enabled: true, jid: "helper@example.test", password: "plain" } },
+      channels: { xmpp: { enabled: true, jid: "bot@example.test", password: "plain" } },
     });
     expect(ctx.assignments).toHaveLength(0);
   });
